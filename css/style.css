@@ -1,0 +1,91 @@
+:root {
+    --primary:  #0056b3;
+    --secondary:#6c757d;
+    --success:  #28a745;
+    --danger:   #dc3545;
+    --warning:  #ffc107;
+    --light:    #f8f9fa;
+    --dark:     #343a40;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height:1.6;
+    background:#f4f7f6;
+    color:var(--dark);
+}
+
+.container { max-width:1200px; margin:0 auto; padding:0 20px; }
+
+/* Header */
+header { background:white; box-shadow:0 2px 4px rgba(0,0,0,.1); padding:1rem 0; }
+nav { display:flex; justify-content:space-between; align-items:center; }
+.logo { font-size:1.4rem; font-weight:bold; color:var(--primary); text-decoration:none; }
+.nav-links { list-style:none; display:flex; gap:20px; }
+.nav-links a { text-decoration:none; color:var(--dark); font-weight:500; transition:color .2s; }
+.nav-links a:hover { color:var(--primary); }
+
+/* Cards */
+.pacotes-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:30px; margin:40px 0; }
+.card { background:white; border-radius:8px; overflow:hidden; box-shadow:0 4px 6px rgba(0,0,0,.1); transition:transform .3s; }
+.card:hover { transform:translateY(-5px); }
+.card-img { width:100%; height:200px; object-fit:cover; }
+.card-body { padding:20px; }
+.card-title { font-size:1.25rem; margin-bottom:10px; }
+.card-price { font-size:1.1rem; color:var(--success); font-weight:bold; margin-bottom:8px; }
+.card-vagas { font-size:.85rem; margin-bottom:12px; }
+
+/* Botões */
+.btn { display:inline-block; padding:10px 20px; border-radius:4px; text-decoration:none; cursor:pointer; border:none; font-weight:500; text-align:center; font-family:inherit; transition:opacity .2s; }
+.btn:hover { opacity:.88; }
+.btn-primary { background:var(--primary); color:white; }
+.btn-success { background:var(--success); color:white; }
+.btn-danger  { background:var(--danger);  color:white; }
+.btn-block   { display:block; width:100%; }
+
+/* Formulários */
+.form-container { max-width:440px; margin:50px auto; background:white; padding:30px; border-radius:8px; box-shadow:0 4px 10px rgba(0,0,0,.1); }
+.form-group { margin-bottom:15px; }
+.form-group label { display:block; margin-bottom:5px; font-weight:500; }
+.form-control { width:100%; padding:10px; border:1px solid #ddd; border-radius:4px; font-family:inherit; font-size:.95rem; transition:border-color .2s; }
+.form-control:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 2px rgba(0,86,179,.15); }
+.obrigatorio { color:var(--danger); }
+
+/* Alertas */
+.alerta { padding:12px 15px; border-radius:4px; margin-bottom:15px; }
+.alerta-success { background:#d4edda; color:#155724; border:1px solid #c3e6cb; }
+.alerta-danger  { background:#f8d7da; color:#721c24; border:1px solid #f5c6cb; }
+.alerta-warning { background:#fff3cd; color:#856404; border:1px solid #ffeeba; }
+
+/* Admin */
+.admin-container { display:flex; min-height:calc(100vh - 70px); }
+.sidebar { width:220px; background:var(--dark); color:white; padding:20px; flex-shrink:0; }
+.sidebar h3 { margin-bottom:15px; font-size:1rem; opacity:.6; text-transform:uppercase; letter-spacing:.05em; }
+.sidebar a { color:white; text-decoration:none; display:block; padding:10px 12px; margin-bottom:4px; border-radius:4px; transition:background .2s; }
+.sidebar a:hover { background:rgba(255,255,255,.1); }
+.main-content { flex:1; padding:30px; overflow-x:auto; }
+
+/* Tabelas */
+table { width:100%; border-collapse:collapse; background:white; }
+table th, table td { padding:12px 14px; border:1px solid #dee2e6; text-align:left; }
+table th { background:#f2f2f2; font-weight:600; }
+tbody tr:hover td { background:#f9f9f9; }
+
+/* Status badges */
+.status-badge { padding:4px 10px; border-radius:20px; font-size:.82rem; font-weight:600; }
+.status-pendente  { background:#fff3cd; color:#856404; }
+.status-confirmada{ background:#d4edda; color:#155724; }
+.status-cancelada { background:#f8d7da; color:#721c24; }
+
+/* Footer */
+footer { background:var(--dark); color:white; padding:20px 0; text-align:center; margin-top:50px; }
+
+/* Responsivo */
+@media (max-width:768px) {
+    .nav-links { display:none; }
+    .admin-container { flex-direction:column; }
+    .sidebar { width:100%; }
+    .pacotes-grid { grid-template-columns:1fr; }
+}
